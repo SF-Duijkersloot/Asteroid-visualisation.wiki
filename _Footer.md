@@ -1,0 +1,1 @@
+Sep Duijkersloot | 500984361 | Information Design Tech Track | Academic Year 2024 - 2025, First Semester
