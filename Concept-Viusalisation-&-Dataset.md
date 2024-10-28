@@ -1,5 +1,3 @@
-# Concept Visualization & Dataset
-
 ## 🔍 Research Question
 *"What are the characteristics of Near Earth Objects (NEOs) that have come closest to Earth in the past x period?"*
 
