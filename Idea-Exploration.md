@@ -1,5 +1,3 @@
-# Idea Exploration
-
 ## 📌 Initial Thoughts
 When I started brainstorming for this project, I had a few ideas in mind based on my interests:
 
