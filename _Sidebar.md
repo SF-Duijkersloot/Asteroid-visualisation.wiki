@@ -3,7 +3,7 @@
 
 ## 👩🏽‍💻 Research and Concepting
 - [Idea Exploration](Idea-Exploration)
-- [Concept Visualization & Dataset](Concept-Visualization-&-Dataset)
+- [Concept Visualisation & Dataset](Concept-Visualisation-&-Dataset)
 
 ## 🎨 Practice Assignments
 - [Week One: Tuesday](Week-One-Tuesday)
