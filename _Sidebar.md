@@ -1,14 +1,14 @@
 ## 🏡 Home
-- [Home](Home.md)
+- [Home (+ Instructions)](Home)
 
 ## 👩🏽‍💻 Research and Concepting
-- [Idea Exploration](Idea-Exploration.md)
-- [Concept Visualization & Dataset](Concept-Visualization-and-Dataset.md)
+- [Idea Exploration](Idea-Exploration)
+- [Concept Visualization & Dataset](Concept-Visualization-and-Dataset)
 
 ## 🎨 Practice Assignments
-- [What is a SVG](Week-One-Tuesday.md)
+- [Week One: Tuesday](Week-One-Tuesday)
 
 ## 🔖 Personal
-- [Progress](Progress.md)
-- [Reflection](Reflection.md)
-- [Resources](Resources.md)
+- [Progress](Progress)
+- [Reflection](Reflection)
+- [Resources](Resources)
