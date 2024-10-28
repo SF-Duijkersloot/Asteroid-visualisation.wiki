@@ -6,7 +6,7 @@
 - [Concept Visualisation & Dataset](Concept-Visualisation-&-Dataset)
 
 ## 🎨 Practice Assignments
-- [What Problem Does SVG Solve?](What-Problem-Does-SVG-Solve?)
+- [What Problem Does SVG Solve?](What-Problem-Does-SVG-Solve)
 
 ## 🔖 Personal
 - [Progress](Progress)
