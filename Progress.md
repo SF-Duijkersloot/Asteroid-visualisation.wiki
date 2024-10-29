@@ -1,0 +1,23 @@
+This page documents my learning journey and code improvements. Each week, I'll track new concepts, tools, or skills I've gained and improvements I've made to what I already know.
+
+## 🗓️ Week 1
+
+### 🚀 New Things Learned
+- **Markdown**: Practiced Markdown syntax for writing documentation, especially learned new things related to styling (such as sidebars, footers etc.)
+- **Array Functions**: Learned about map, filter and reduce. While I already knew map and filter, reduce was something new I learned
+
+<br>
+
+## 🗓️ Week 2
+
+### 🚀 New Things Learned
+- **Svelte**: Learned the basics of what svelte is and how it can be used. 
+- **D3**: Learned the basics of what D3 is
+<br>
+
+## 🗓️ Week 3 (Fall Break)
+
+### 🚀 New Things Learned
+- **Svelte**: In my downtime, I further experimented with svelte and how it actually works. I made a boilerplate for my project and started working with some components and routes.
+- **D3**: I tried to make a scatterplot using d3 and svelte and managed to make it work (with a few defects :]).
+- **Reactive Statements**: I've been introduced to reactive statements from svelte ($:) and now I have used it in my projects. One thing I learned was that in order to destucture my object with the reactive statement I needed to wrap it in parentheses "()"
