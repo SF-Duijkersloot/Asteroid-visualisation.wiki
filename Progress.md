@@ -21,3 +21,4 @@ This page documents my learning journey and code improvements. Each week, I'll t
 - **Svelte**: In my downtime, I further experimented with svelte and how it actually works. I made a boilerplate for my project and started working with some components and routes.
 - **D3**: I tried to make a scatterplot using d3 and svelte and managed to make it work (with a few defects :]).
 - **Reactive Statements**: I've been introduced to reactive statements from svelte ($:) and now I have used it in my projects. One thing I learned was that in order to destucture my object with the reactive statement I needed to wrap it in parentheses "()"
+- **Date handling**: I learned to use the .toISOString() function in order to convert any time related object into the correct ISO 8601 time format, which I needed for my API.
