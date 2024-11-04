@@ -7,6 +7,7 @@
 
 ## 🎨 Practice Assignments
 - [What Problem Does SVG Solve?](What-Problem-Does-SVG-Solve)
+- [D3.js Exercise](D3.js-Exercise)
 
 ## 🔖 Personal
 - [Progress](Progress)
