@@ -4,6 +4,7 @@
 ## 👩🏽‍💻 Research and Concepting
 - [Idea Exploration](Idea-Exploration)
 - [Concept Visualisation & Dataset](Concept-Visualisation-&-Dataset)
+- [Code Progression & Versioning](Code-Progression-&-Versioning)
 
 ## 🎨 Practice Assignments
 - [What Problem Does SVG Solve?](What-Problem-Does-SVG-Solve)
