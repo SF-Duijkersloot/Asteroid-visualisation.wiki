@@ -13,6 +13,7 @@ This page documents my learning journey and code improvements. Each week, I'll t
 ### 🚀 New Things Learned
 - **Svelte**: Learned the basics of what svelte is and how it can be used. 
 - **D3**: Learned the basics of what D3 is
+
 <br>
 
 ## 🗓️ Week 3 (Fall Break)
@@ -22,3 +23,10 @@ This page documents my learning journey and code improvements. Each week, I'll t
 - **D3**: I tried to make a scatterplot using d3 and svelte and managed to make it work (with a few defects :]).
 - **Reactive Statements**: I've been introduced to reactive statements from svelte ($:) and now I have used it in my projects. One thing I learned was that in order to destucture my object with the reactive statement I needed to wrap it in parentheses "()"
 - **Date handling**: I learned to use the .toISOString() function in order to convert any time related object into the correct ISO 8601 time format, which I needed for my API.
+
+<br>
+
+## 🗓️ Week 4
+
+### 🚀 New Things Learned
+- **D3 clamping**: While working on my code I encountered a massive asteroid, way too big to visualize on the page among the other smaller sized ones. So I had to clamp these enormous asteroids, at first I capped the value just using regular js, but I was told I could also use the d3 scalelinear clamp(true) function. Now the large asteroids don't intervene with the visualisation
