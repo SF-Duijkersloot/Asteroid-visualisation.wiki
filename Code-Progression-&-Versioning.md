@@ -212,3 +212,17 @@ $: yScale = d3.scaleLinear()
         animateAsteroids()
     }
   ```
+
+---
+
+### Version 1.5 (16-11-2024)
+- **Optimised Fetching**:
+  - In order to fetch a large enough dataset to work with, I have to fetch 4 weeks worth of data 1 week at a time. This costs a lot of time doing it subsequently (one by one), so I searched for an optimisation and found parallel fetching using the Promise.all() method.
+
+#### Using this new method halved the load time of page:
+```javascript
+// Fetch all asteroids data in parallel
+const allAsteroidsData = await Promise.all(
+    dateRanges.map(range => fetchNeo(range.start, range.end))
+)
+```
