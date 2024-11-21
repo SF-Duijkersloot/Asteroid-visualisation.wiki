@@ -226,3 +226,25 @@ const allAsteroidsData = await Promise.all(
     dateRanges.map(range => fetchNeo(range.start, range.end))
 )
 ```
+
+---
+
+### Version 1.6 (21-11-2024)
+- **Normalised animation speed**
+  - Before this change, the animation speed would be different depending on your device. Now I have added a throttle to make sure the animation speed doesn't go over 60fps:
+  ```javascript
+    /*******************************
+             Animation Logic
+    ********************************/
+    let requestId
+    const animateAsteroids = () => {
+        asteroidData = asteroidData.map(asteroid => ({
+            ...asteroid,
+            angle: (asteroid.angle + asteroid.angularVelocity) % (2 * Math.PI),
+        }))
+        // Throttle animation to 60fps
+        setTimeout(() => {
+            requestId = requestAnimationFrame(animateAsteroids)
+        }, 1000 / 60)
+    }
+  ```
