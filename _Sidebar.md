@@ -13,5 +13,3 @@
 
 ## 🔖 Personal
 - [Progress](Progress)
-- [Reflection](Reflection)
-- [Resources](Resources)
