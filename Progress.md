@@ -37,9 +37,9 @@ This page documents my learning journey and code improvements. Each week, I'll t
 
 ### 🚀 New Things Learned
 - **Data flow**: I learned that it is best practice to make the data flow of your site like this: 
-  1. async fetch data
-  2. show UI elements
-  3. load in chart with the data 
+  - Async fetch data
+  - Show UI elements
+  - Load in chart with the data 
 
 <br>
 
