@@ -248,3 +248,13 @@ const allAsteroidsData = await Promise.all(
         }, 1000 / 60)
     }
   ```
+
+---
+
+### Version 1.7 (23-11-2024)
+- **Peer Feedback**: I had a peer feedback session and these are the points that I changed:
+  - Add interaction when scrolling, such as highlighting parts of the visualisation that are relevant
+  - Add interaction to the legend item, when clicked it should scroll to the topic that its about
+  - Make it more clear that there isn't a definitive conclusion to the visualisation
+  - Add more comments in the code regarding where the function will be ran or where it gets it data from
+    
