@@ -2,7 +2,7 @@ This page serves as a log to track the progression of my code and versions throu
 
 ## 🗓️ Version History
 
-### Version 1.0.0 (27-10-2024)
+### Version 1.0 (27-10-2024)
 - **Initial Setup**: Launched the first version of the project.
 - Implemented basic fetch functionality for the data from the NASA NeoWs API.
 - Created initial data visualizations for NEO characteristics, via a scatterplot <img src="https://github.com/user-attachments/assets/effe4dd8-c956-456b-9970-c4dcc5dee9eb" alt="Screenshot 2024-10-28 170132" width="500"/>
@@ -71,7 +71,7 @@ $: yScale = d3.scaleLinear()
 
 ---
 
-### Version 1.1.0 (28-10-2024)
+### Version 1.1 (28-10-2024)
 - **Changed visualisation**: 
   - Asteroids are now placed in a circular path around the earth (center)
   - Diameter of circles now correlated to neo's estimated diameter
@@ -81,3 +81,134 @@ $: yScale = d3.scaleLinear()
 - Made an SVG of the earth to act as the center of the visualisation
 <img src="https://github.com/user-attachments/assets/e53fec74-4bd5-437e-8733-2f32da1fca25" alt="Screenshot 2024-10-28 170132" width="500"/>
 
+---
+
+### Version 1.2 (31-10-2024)
+- **Dynamic date variables**:
+  - Set date properties to be based on current time:
+    ```javascript
+    // Get the date of the last 7 days (minus today)
+    let date = {
+        end: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000 ).toISOString().split('T')[0],
+        start: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+    } 
+    console.log(date)
+    ```
+ 
+---
+
+### Version 1.3 (05-11-2024)
+- **IntersectionObserver Animation Concept:**
+  - I tried to make a dynamic animation that happens when you scroll past a text element marked .dangerous asteroid. However, in the end, I did not go through with this animation because I felt it was unnecessary to remove most of the asteroids, leaving an almost empty visualisation behind.
+  ```javascript
+        // Set up the intersection observer for the '.dangerous-asteroid' element
+        dangerousAsteroidElement = document.querySelector('.dangerous-asteroid')
+        dangerousAsteroidObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    // Fade out the asteroids that are not potentially hazardous
+                    console.log('Dangerous asteroid is in view')
+                    
+                    fadeOutNonHazardousAsteroids()
+                } else {
+                    // Fade back in the non-hazardous asteroids
+                    fadeInNonHazardousAsteroids()
+                }
+            }, { 
+                rootMargin: '-50% 0px',
+                threshold: 0.5 
+            })
+        })
+        dangerousAsteroidObserver.observe(dangerousAsteroidElement)
+        return () => {
+            dangerousAsteroidObserver.unobserve(dangerousAsteroidElement)
+            cancelAnimationFrame(requestId)
+        } 
+  ```
+  - Animation functions:
+  ```javascript
+  const fadeOutNonHazardousAsteroids = () => {
+    d3.selectAll('.asteroid')
+        .filter(function() {
+            return this.getAttribute('data-hazardous') === "false"
+        })
+        .transition()
+        .duration(1000)
+        .attr('opacity', 0)
+        .attr('transform', 'scale(0)')
+  }
+  const fadeInNonHazardousAsteroids = () => {
+    d3.selectAll('.asteroid')
+        .filter(function() {
+            return this.getAttribute('data-hazardous') === "false"
+        })
+        .transition()
+        .duration(1000)
+        .attr('opacity', 1)
+        .attr('transform', 'scale(1)')
+  }
+  ```
+
+### Version 1.4 (11-11-2024)
+- **Changed asteroids component from Svelte to D3:
+  - Before, I used a Svelte {#each ...} block to render the asteroid component for each asteroid in the array, but it was better to just render the asteroids using d3... and so I made the following code:
+  ```javascript
+  d3.select(asteroidGroup)
+      .selectAll('circle')
+      .data(asteroidData)
+      .join('circle') // Handle enter, update, and exit
+      .attr('cx', d => calculateCoordinates(d.orbitalRadius, d.angle).x)
+       .attr('cy', d => calculateCoordinates(d.orbitalRadius, d.angle).y)
+      .attr('r', d => d.clampedRadius)
+       .attr('fill', d =>
+          d.is_potentially_hazardous_asteroid ? '#CC4243' : '#DDDCDD'
+      )
+      .attr('opacity', d => d.magnetude)
+      .attr('stroke', d => (d.isClamped ? 'orange' : 'none'))
+      .attr('stroke-width', d => (d.isClamped ? 2 : 0))
+      .attr('class', 'asteroid')
+      .attr('data-hazardous', d => d.is_potentially_hazardous_asteroid);
+  ```
+  - But the animation I had previously made for rotating the asteroids around the earth didn't work so I had to fix it and the code became like this:
+  ```javascript
+    const animateAsteroids = () => {
+        const asteroids = d3.select(asteroidGroup)
+            .selectAll('circle')
+            .data(asteroidData)
+
+        // Update existing and add new asteroids
+        asteroids.join('circle')
+            // Static properties
+            .attr('r', d => d.clampedRadius)
+            .attr('fill', d => d.is_potentially_hazardous_asteroid 
+                ? '#CC4243' 
+                : '#DDDCDD'
+            )
+            .attr('opacity', d => d.magnitude)
+            .attr('stroke', d => d.isClamped 
+                ? 'orange' 
+                : 'none'
+            )
+            .attr('stroke-width', d => d.isClamped ? 2 : 0)
+            .attr('class', 'asteroid')
+            .attr('data-hazardous', d => d.is_potentially_hazardous_asteroid)
+            // Animate position
+            .transition()
+            .duration(animationTransition)
+            .ease(d3.easeLinear)
+            .attr('cx', d => calculateCoordinates(d.orbitalRadius, d.angle).x)
+            .attr('cy', d => calculateCoordinates(d.orbitalRadius, d.angle).y)
+    }
+
+    // Initialize animation on component mount
+    onMount(() => {
+        if (asteroidData.length > 0) {
+            animateAsteroids()
+        }
+    })
+
+    // Trigger animation when asteroid data changes
+    $: if (asteroidData.length > 0) {
+        animateAsteroids()
+    }
+  ```
