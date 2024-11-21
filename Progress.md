@@ -30,3 +30,20 @@ This page documents my learning journey and code improvements. Each week, I'll t
 
 ### 🚀 New Things Learned
 - **D3 clamping**: While working on my code I encountered a massive asteroid, way too big to visualize on the page among the other smaller sized ones. So I had to clamp these enormous asteroids, at first I capped the value just using regular js, but I was told I could also use the d3 scalelinear clamp(true) function. Now the large asteroids don't intervene with the visualisation
+
+<br>
+
+## 🗓️ Week 5
+
+### 🚀 New Things Learned
+- **Data flow**: I learned that it is best practice to make the data flow of your site like this: 
+  1. async fetch data
+  2. show UI elements
+  3. load in chart with the data 
+
+<br>
+
+## 🗓️ Week 6
+
+### 🚀 New Things Learned
+- **Data flow**: 
