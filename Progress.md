@@ -46,4 +46,4 @@ This page documents my learning journey and code improvements. Each week, I'll t
 ## 🗓️ Week 6
 
 ### 🚀 New Things Learned
-- **Data flow**: 
+- **intersectionObserver**: I improved my knowledge on intersectionObservers and how to properly set the rootMargin so that the "trigger point" is in the middle of the viewport.
