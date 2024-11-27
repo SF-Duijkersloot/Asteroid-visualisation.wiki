@@ -1,4 +1,4 @@
-# 🏡 Home
+# 🏡 Home (+ instructions)
 
 Welcome to the Wiki for my **Asteroid Visualisation**!
 
