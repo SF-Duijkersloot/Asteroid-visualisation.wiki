@@ -20,7 +20,7 @@ Follow these steps to get started:
 
 - ### 1. Clone the Repository
 ```bash
-git clone <repository-url>
+git clone https://github.com/SF-Duijkersloot/Asteroid-visualisation.git
 ```
 
 - ### 2. Navigate to project folder
