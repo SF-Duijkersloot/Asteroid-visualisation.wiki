@@ -257,4 +257,54 @@ const allAsteroidsData = await Promise.all(
   - Add interaction to the legend item, when clicked it should scroll to the topic that its about
   - Make it more clear that there isn't a definitive conclusion to the visualisation
   - Add more comments in the code regarding where the function will be ran or where it gets it data from
-    
+
+---
+
+### Version 1.8 (27-11-2024)
+- **Changed asteroid animation logic**
+  - In order to make the other animations, fading and scaling asteroids, work I had to change the animation logic. Now instead of setting the cx and cy of the asteroids, i use the attrTween function to animate the asteroids along a pre-calculated path:
+  ```javascript
+  const animateAsteroids = () => {
+    d3.select('.asteroid-group')
+        .selectAll('circle')
+        .data(asteroidData)
+        .join('circle')
+        // Set static attributes
+        .attr('class', 'asteroid')
+        .attr('r', d => d.clampedRadius)
+        .attr('fill', d => d.is_potentially_hazardous_asteroid 
+            ? '#CC4243' 
+            : '#DDDCDD'
+        )
+        .attr('opacity', d => d.magnitude)
+        .attr('stroke', d => d.isClamped 
+            ? 'orange' 
+            : 'none'
+        )
+        .attr('stroke-width', d => d.isClamped 
+            ? 2 
+            : 0
+        )
+        // Animate orbital motion
+        .each(function (d) {
+            const animateOrbit = () => {
+                d3.select(this)
+                    .transition('animate-orbit')
+                    .duration(d.duration)
+                    .ease(d3.easeLinear)
+                    .attrTween('transform', () => {
+                        const orbitalRadius = d.orbitalRadius
+                        return progress => { // Progress is from 0 to 1
+                            const angle = progress * 2 * Math.PI
+                            const x = orbitalRadius * Math.cos(angle)
+                            const y = orbitalRadius * Math.sin(angle)
+                            return `translate(${x},${y})`
+                        }
+                    })
+                    .on('end', animateOrbit) // Repeat animation
+            }
+
+            animateOrbit()
+        })
+  }
+  ```
